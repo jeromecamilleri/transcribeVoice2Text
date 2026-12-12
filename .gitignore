@@ -1,0 +1,39 @@
+# Environnements Python et fichiers temporaires
+venv/
+venv-*/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Poids et caches des modèles
+hf-cache/
+.cache/
+
+# Secrets et paramètres locaux
+.env
+.env.*
+!.env.example
+*.token
+
+# Médias et transcriptions générées (ne pas versionner les enregistrements)
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.ogg
+*.aac
+*.opus
+*.srt
+*.txt
+!requirements.txt
+
+# Données et résultats locaux
+data/
+outputs/
+transcriptions/
+
+# Répertoires fournis par l'environnement de travail
+.agents/
+.aws/
+.codex/
