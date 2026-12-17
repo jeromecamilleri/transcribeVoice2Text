@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import gc
 os.environ.setdefault("HF_HUB_CACHE", "/dataSSD/whisper_project/hf-cache")
 
 from faster_whisper import WhisperModel
@@ -182,6 +183,16 @@ def main():
             collected_segments.append(segment)
             print(f"[Whisper {i}] {segment.text[:80]}...", flush=True)
         segments = collected_segments
+        # Whisper et pyannote ne tiennent pas ensemble sur 8 Go de VRAM :
+        # libérer le modèle Whisper avant de charger pyannote.
+        del model
+        gc.collect()
+        try:
+            import torch
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except Exception:
+            pass
         try:
             speaker_turns = diarize_audio(AUDIO_FILE, DEVICE, args.num_speakers)
         except Exception as exc:
